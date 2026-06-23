@@ -10,8 +10,6 @@ export class MainMenu extends Scene {
   }
 
   create() {
-    this.background = this.add.image(512, 384, "background");
-
     this.title = this.add
       .text(512, 300, "Title", {
         fontFamily: "Arial Black",
