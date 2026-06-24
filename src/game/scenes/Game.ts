@@ -1,6 +1,6 @@
-import { Scene } from "phaser";
+import BaseScene from "./BaseScene";
 
-export class Game extends Scene {
+export class Game extends BaseScene {
   camera: Phaser.Cameras.Scene2D.Camera;
   background: Phaser.GameObjects.Image;
   msg_text: Phaser.GameObjects.Text;
@@ -10,14 +10,19 @@ export class Game extends Scene {
   }
 
   create() {
-    this.msg_text = this.add.text(512, 384, "Game Scene", {
-      fontFamily: "Arial Black",
-      fontSize: 38,
-      color: "#ffffff",
-      stroke: "#000000",
-      strokeThickness: 8,
-      align: "center",
-    });
+    this.msg_text = this.add.text(
+      this.width * 0.5,
+      this.height * 0.5,
+      "Game Scene",
+      {
+        fontFamily: "Arial Black",
+        fontSize: 38,
+        color: "#ffffff",
+        stroke: "#000000",
+        strokeThickness: 8,
+        align: "center",
+      },
+    );
     this.msg_text.setOrigin(0.5);
 
     this.input.once("pointerdown", () => {

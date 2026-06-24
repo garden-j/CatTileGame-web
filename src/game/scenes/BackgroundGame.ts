@@ -6,6 +6,7 @@ export class BackgroundGame extends Phaser.Scene {
   }
   preload() {
     this.load.image("background", "assets/bg.png");
+    this.load.image("cat", "assets/");
   }
 
   create() {

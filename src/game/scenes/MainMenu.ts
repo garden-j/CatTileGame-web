@@ -1,8 +1,9 @@
-import { Scene, GameObjects } from "phaser";
+import { GameObjects, AUTO } from "phaser";
+import BaseScene from "./BaseScene";
 
-export class MainMenu extends Scene {
-  background: GameObjects.Image;
-  logo: GameObjects.Image;
+export class MainMenu extends BaseScene {
+  //   background: GameObjects.Image;
+  //   logo: GameObjects.Image;
   title: GameObjects.Text;
 
   constructor() {
@@ -11,7 +12,7 @@ export class MainMenu extends Scene {
 
   create() {
     this.title = this.add
-      .text(512, 300, "Title", {
+      .text(this.width * 0.5, this.height * 0.4, "Title", {
         fontFamily: "Arial Black",
         fontSize: 50,
         color: "#ffffff",
@@ -22,7 +23,7 @@ export class MainMenu extends Scene {
       .setOrigin(0.5);
 
     this.title = this.add
-      .text(512, 460, "Main Menu", {
+      .text(this.width * 0.5, this.height * 0.6, "Main Menu", {
         fontFamily: "Arial Black",
         fontSize: 28,
         color: "#ffffff",
