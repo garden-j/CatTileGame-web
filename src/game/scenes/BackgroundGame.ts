@@ -1,42 +1,44 @@
-import Phaser from "phaser";
+import { CAT_TYPES } from "../../config/catConfig";
+import BaseScene from "./BaseScene";
 
-export class BackgroundGame extends Phaser.Scene {
+export class BackgroundGame extends BaseScene {
   constructor() {
-    super({ key: "BackgroundGame" });
+    super("BackgroundGame");
   }
   preload() {
-    this.load.image("background", "assets/bg.png");
-    this.load.image("cat", "assets/");
+    CAT_TYPES.forEach((color) => {
+      this.load.image(`cat_${color}`, `public/assets/images/cat_${color}.png`);
+    });
   }
 
   create() {
-    const tileSize = 30;
-    const width = this.scale.width;
-    const height = this.scale.height;
+    const tileSize = 27;
 
-    for (let x = 0; x < width; x += tileSize) {
-      for (let y = 0; y < height; y += tileSize) {
+    for (let x = 0; x < this.width; x += tileSize) {
+      for (let y = 0; y < this.height; y += tileSize) {
         if (Math.random() < 0.3) {
+          const randomIndex = Math.floor(Math.random() * CAT_TYPES.length);
+          const catKey = `cat_${CAT_TYPES[randomIndex]}`;
           this.add
-            .rectangle(x, y, tileSize, tileSize, 0xaaaaaa, 1)
-            .setOrigin(0);
+            .image(x + tileSize / 2, y + tileSize / 2, catKey)
+            .setOrigin(0.5)
+            .setDisplaySize(tileSize - 2, tileSize - 4);
         }
       }
     }
 
     const graphics = this.add.graphics();
     graphics.lineStyle(0.5, 0x555555, 1);
-    for (let x = 0; x < width; x += tileSize) {
+    for (let x = 0; x < this.width; x += tileSize) {
       graphics.moveTo(x, 0);
-      graphics.lineTo(x, height);
+      graphics.lineTo(x, this.height);
     }
-    for (let y = 0; y < height; y += tileSize) {
+    for (let y = 0; y < this.height; y += tileSize) {
       graphics.moveTo(0, y);
-      graphics.lineTo(width, y);
+      graphics.lineTo(this.width, y);
     }
     graphics.strokePath();
 
     this.scene.launch("MainMenu");
-    this.scene.launch("Game");
   }
 }
